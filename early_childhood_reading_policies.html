@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>閱讀從出生開始——各國0–6歲幼兒閱讀政策全球專題報導</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --green-dark: #085041;
+    --green-mid: #0F6E56;
+    --green: #1D9E75;
+    --green-light: #5DCAA5;
+    --green-pale: #E1F5EE;
+    --teal-pale: #E1F5EE;
+    --blue-pale: #E6F1FB;
+    --blue-mid: #185FA5;
+    --amber-pale: #FAEEDA;
+    --amber-mid: #854F0B;
+    --purple-pale: #EEEDFE;
+    --purple-mid: #534AB7;
+    --coral-pale: #FAECE7;
+    --coral-mid: #993C1D;
+    --gray-pale: #F1EFE8;
+    --gray-mid: #5F5E5A;
+    --text-primary: #1a1a1a;
+    --text-secondary: #5F5E5A;
+    --text-muted: #888780;
+    --bg: #fafaf8;
+    --bg-card: #ffffff;
+    --border: rgba(0,0,0,0.1);
+    --border-hover: rgba(0,0,0,0.2);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --shadow: 0 1px 4px rgba(0,0,0,0.06), 0 0 0 0.5px rgba(0,0,0,0.08);
+    --shadow-hover: 0 4px 16px rgba(0,0,0,0.1), 0 0 0 0.5px rgba(0,0,0,0.1);
+  }
+  body { font-family: "Helvetica Neue", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif; background: var(--bg); color: var(--text-primary); line-height: 1.7; font-size: 15px; }
+  a { color: var(--green-mid); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Layout */
+  .page { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  /* Hero */
+  .hero { background: linear-gradient(135deg, #1D9E75 0%, #0F6E56 55%, #085041 100%); border-radius: var(--radius-lg); padding: 3rem 2.5rem 2.5rem; margin-bottom: 2.5rem; position: relative; overflow: hidden; color: white; }
+  .hero::after { content: '📚'; position: absolute; right: 1.5rem; top: 1rem; font-size: 140px; opacity: .08; pointer-events: none; }
+  .hero-tag { display: inline-block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; background: rgba(255,255,255,.18); padding: 4px 12px; border-radius: 20px; margin-bottom: 1rem; color: #E1F5EE; }
+  .hero h1 { font-size: 28px; font-weight: 600; line-height: 1.35; margin-bottom: .75rem; color: white; }
+  .hero p { font-size: 15px; opacity: .88; max-width: 580px; color: #E1F5EE; }
+  .hero-stats { display: flex; gap: 2rem; margin-top: 1.75rem; }
+  .hero-stat .num { font-size: 24px; font-weight: 600; color: white; }
+  .hero-stat .lab { font-size: 12px; opacity: .75; color: #E1F5EE; }
+
+  /* Nav */
+  nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.75rem; }
+  nav button { font-size: 13px; padding: 7px 16px; border-radius: 20px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-secondary); cursor: pointer; transition: all .15s; font-family: inherit; }
+  nav button:hover { border-color: var(--border-hover); background: #f5f5f2; }
+  nav button.active { background: var(--green); color: white; border-color: var(--green); }
+
+  /* Section heading */
+  .section-label { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: .75rem; margin-top: 1.75rem; }
+
+  /* Country cards grid */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-bottom: 1.25rem; }
+  .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.1rem 1.2rem; cursor: pointer; transition: all .18s; box-shadow: var(--shadow); }
+  .card:hover { box-shadow: var(--shadow-hover); transform: translateY(-1px); border-color: var(--border-hover); }
+  .card.active { border: 2px solid var(--green); box-shadow: 0 0 0 3px rgba(29,158,117,.12); }
+  .card-flag { font-size: 26px; margin-bottom: .5rem; }
+  .card-country { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+  .card-program { font-size: 12px; color: var(--text-secondary); margin-top: 3px; line-height: 1.4; }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 9px; border-radius: 20px; margin-top: .5rem; }
+  .tag-health { background: var(--green-pale); color: var(--green-mid); }
+  .tag-library { background: var(--blue-pale); color: var(--blue-mid); }
+  .tag-school { background: var(--amber-pale); color: var(--amber-mid); }
+  .tag-national { background: var(--purple-pale); color: var(--purple-mid); }
+  .tag-community { background: var(--coral-pale); color: var(--coral-mid); }
+
+  /* Detail box */
+  .detail-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem 1.75rem; margin-bottom: 1.25rem; box-shadow: var(--shadow); }
+  .detail-header { display: flex; align-items: center; gap: 14px; padding-bottom: 1rem; border-bottom: 1px solid var(--border); margin-bottom: 1rem; }
+  .detail-flag { font-size: 38px; }
+  .detail-country { font-size: 18px; font-weight: 600; color: var(--text-primary); }
+  .detail-program { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+  .detail-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: .85rem; }
+  .meta-item { font-size: 12px; padding: 3px 11px; border-radius: 20px; background: var(--gray-pale); color: var(--text-secondary); }
+  .detail-desc { font-size: 14px; color: var(--text-primary); line-height: 1.75; margin-bottom: .85rem; }
+  .features { display: flex; flex-direction: column; gap: .45rem; }
+  .feat { display: flex; align-items: flex-start; gap: .6rem; font-size: 13px; color: var(--text-secondary); line-height: 1.55; }
+  .feat::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  /* Taiwan box */
+  .taiwan-box { background: var(--bg-card); border: 2px solid var(--green); border-radius: var(--radius-lg); padding: 1.5rem 1.75rem; margin-bottom: 1.25rem; box-shadow: 0 0 0 4px rgba(29,158,117,.08); }
+  .taiwan-label { display: inline-block; font-size: 11px; letter-spacing: .05em; padding: 3px 11px; border-radius: 20px; background: var(--green-pale); color: var(--green-mid); margin-bottom: .85rem; font-weight: 600; }
+
+  /* Timeline */
+  .timeline { display: flex; flex-direction: column; gap: .6rem; padding: .25rem 0; }
+  .tl-item { display: flex; gap: .85rem; align-items: flex-start; }
+  .tl-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--green); flex-shrink: 0; margin-top: 5px; }
+  .tl-year { font-size: 13px; font-weight: 600; color: var(--green-mid); min-width: 40px; }
+  .tl-text { font-size: 13px; color: var(--text-secondary); line-height: 1.55; }
+
+  /* Insight boxes */
+  .insight-box { border-radius: var(--radius-md); padding: 1.1rem 1.25rem; margin-bottom: .85rem; }
+  .insight-box.gray { background: var(--gray-pale); }
+  .insight-box.green { background: var(--green-pale); }
+  .insight-title { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: .4rem; }
+  .insight-text { font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
+
+  /* Insight grid */
+  .insight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.25rem; }
+  @media (max-width: 600px) { .insight-grid { grid-template-columns: 1fr; } }
+
+  /* Theme compare */
+  .theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.25rem; }
+  @media (max-width: 600px) { .theme-grid { grid-template-columns: 1fr; } }
+  .theme-card { background: var(--gray-pale); border-radius: var(--radius-md); padding: .9rem 1.1rem; }
+  .theme-card-title { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: .5rem; }
+  .theme-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .theme-list li { font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; gap: 7px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+
+  /* Bar chart */
+  .bar-rows { display: flex; flex-direction: column; gap: 8px; }
+  .bar-row { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+  .bar-label { min-width: 72px; color: var(--text-secondary); }
+  .bar-track { flex: 1; height: 10px; background: var(--gray-pale); border-radius: 5px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 5px; background: var(--green); transition: width .5s ease; }
+  .bar-val { min-width: 36px; font-size: 12px; color: var(--text-muted); }
+
+  /* Compare full detail */
+  .policy-cards { display: flex; flex-direction: column; gap: 14px; }
+
+  /* Footer */
+  footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-muted); line-height: 1.7; }
+
+  /* Print */
+  @media print {
+    nav { display: none; }
+    section { display: block !important; }
+    .card.active { border: 2px solid var(--green); }
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 22px; }
+    .hero-stats { gap: 1.25rem; }
+    .page { padding: 1rem 1rem 3rem; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <div class="hero-tag">2025 全球專題報導</div>
+    <h1>閱讀從出生開始<br>——各國0–6歲幼兒閱讀政策總覽</h1>
+    <p>親子共讀不只是睡前儀式，更是各國政府投入大量資源的教育策略。本報告整理8個代表性國家的政策模型、推動機制與核心理念。</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">8</div><div class="lab">代表國家</div></div>
+      <div class="hero-stat"><div class="num">0歲</div><div class="lab">最早介入年齡</div></div>
+      <div class="hero-stat"><div class="num">4大</div><div class="lab">政策模型</div></div>
+    </div>
+  </div>
+
+  <nav>
+    <button class="active" onclick="showSection('overview')">國家總覽</button>
+    <button onclick="showSection('detail')">政策詳情</button>
+    <button onclick="showSection('taiwan')">台灣聚焦</button>
+    <button onclick="showSection('insights')">跨國比較</button>
+  </nav>
+
+  <!-- ===== OVERVIEW ===== -->
+  <section id="overview">
+    <div class="section-label">點選國家卡片查看詳細內容</div>
+    <div class="cards">
+      <div class="card" onclick="selectCountry(0)"><div class="card-flag">🇬🇧</div><div class="card-country">英國</div><div class="card-program">Bookstart</div><span class="tag tag-health">醫療結合</span></div>
+      <div class="card" onclick="selectCountry(1)"><div class="card-flag">🇺🇸</div><div class="card-country">美國</div><div class="card-program">Reach Out and Read</div><span class="tag tag-health">小兒科導入</span></div>
+      <div class="card" onclick="selectCountry(2)"><div class="card-flag">🇫🇮</div><div class="card-country">芬蘭</div><div class="card-program">國家課綱 ECEC</div><span class="tag tag-school">遊戲為本</span></div>
+      <div class="card" onclick="selectCountry(3)"><div class="card-flag">🇯🇵</div><div class="card-country">日本</div><div class="card-program">第五次讀書推進計畫</div><span class="tag tag-national">國家立法</span></div>
+      <div class="card" onclick="selectCountry(4)"><div class="card-flag">🇸🇬</div><div class="card-country">新加坡</div><div class="card-program">Early READ</div><span class="tag tag-library">圖書館主導</span></div>
+      <div class="card" onclick="selectCountry(5)"><div class="card-flag">🇰🇷</div><div class="card-country">韓國</div><div class="card-program">북스타트 코리아</div><span class="tag tag-community">社區推廣</span></div>
+      <div class="card" onclick="selectCountry(6)"><div class="card-flag">🇦🇺</div><div class="card-country">澳洲</div><div class="card-program">Raising Literacy / 1000 Books</div><span class="tag tag-community">家庭賦能</span></div>
+      <div class="card active" onclick="selectCountry(7)"><div class="card-flag">🇹🇼</div><div class="card-country">台灣</div><div class="card-program">嬰幼兒閱讀推廣計畫</div><span class="tag tag-national">教育部主導</span></div>
+    </div>
+
+    <div class="detail-box" id="detail-box">
+      <div class="detail-header">
+        <div class="detail-flag" id="d-flag">🇹🇼</div>
+        <div>
+          <div class="detail-country" id="d-country">台灣</div>
+          <div class="detail-program" id="d-program">嬰幼兒閱讀推廣計畫（教育部 / 國立臺灣圖書館）</div>
+        </div>
+      </div>
+      <div class="detail-meta" id="d-meta"></div>
+      <div class="detail-desc" id="d-desc"></div>
+      <div class="features" id="d-feats"></div>
+    </div>
+  </section>
+
+  <!-- ===== DETAIL ===== -->
+  <section id="detail" style="display:none;">
+    <div class="section-label">各國政策核心介紹</div>
+    <div class="policy-cards">
+
+      <div class="detail-box">
+        <div class="detail-header">
+          <div class="detail-flag">🇬🇧</div>
+          <div>
+            <div class="detail-country">英國 Bookstart</div>
+            <div class="detail-program">世界首創全國性贈書計畫，1992年創立 | 由 BookTrust 執行，英格蘭藝術委員會資助</div>
+          </div>
+        </div>
+        <div class="detail-desc">每名0–12個月嬰兒在9個月健檢時，由健康訪視員發放書包，內含繪本、親子閱讀手冊、韻律海報。4歲時再獲第二波「寶藏包」。涵蓋英格蘭、威爾斯、北愛爾蘭，特別設有特殊需求版本及雙語書包。2024年研究確認：首年即開始共讀的兒童，5–7歲仍每日被讀書的比例達66%，遠高於晚起步的49%。超過80%收到書包的家長表示閱讀信心提升，76%表示共讀頻率增加。</div>
+        <div class="features">
+          <div class="feat">嵌入常規兒童健康服務，接觸率覆蓋所有家庭</div>
+          <div class="feat">特設弱勢家庭、特殊需求兒童專項資源包</div>
+          <div class="feat">Bookstart Bear Club 集章獎勵制度，鼓勵持續共讀</div>
+          <div class="feat">大量實證研究：對低收入家庭影響最為顯著</div>
+        </div>
+      </div>
+
+      <div class="detail-box">
+        <div class="detail-header">
+          <div class="detail-flag">🇺🇸</div>
+          <div>
+            <div class="detail-country">美國 Reach Out and Read (ROR)</div>
+            <div class="detail-program">1989年創立於波士頓醫療中心 | 美國兒科學會（AAP）背書</div>
+          </div>
+        </div>
+        <div class="detail-desc">由小兒科醫師在常規兒童健檢中發放繪本，同時示範親子共讀技巧，服務5歲以下兒童。目前服務全美470萬名兒童，鏈結6,500+醫療診所。美國兒科學會（AAP）於2024年更新十年來首份早期識字政策聲明，再度強調閱讀推廣是「初級預防保健核心」，並提出「沒有任何應用程式能取代你的膝蓋（No app to replace your lap）」。</div>
+        <div class="features">
+          <div class="feat">醫師主動推廣，家長信任度與接受度高</div>
+          <div class="feat">AAP 2024年政策聲明：閱讀推廣是初級預防保健的核心組成</div>
+          <div class="feat">大量實證研究證明語言發展、親子互動正向效益</div>
+          <div class="feat">兼顧教育與健康的雙重社會投資模式</div>
+        </div>
+      </div>
+
+      <div class="detail-box">
+        <div class="detail-header">
+          <div class="detail-flag">🇫🇮</div>
+          <div>
+            <div class="detail-country">芬蘭 ECEC 國家幼兒教保課綱</div>
+            <div class="detail-program">0–6歲以遊戲為本的早期素養培育 | 強制性全國課綱框架</div>
+          </div>
+        </div>
+        <div class="detail-desc">芬蘭不強調正式閱讀教學（直到7歲入學後），而是透過高品質、師生比極低的幼兒照護環境（5–6歲一位老師照顧7名幼兒），在遊戲、故事、韻律中建立前閱讀素養。國家課綱涵蓋0–5歲，明確將「多元識讀（multiliteracy）」列為關鍵學習領域，並整合數位素養。所有兒童從9個月起有法定受教保服務權利，政府高額補貼確保普及。</div>
+        <div class="features">
+          <div class="feat">全球最低師生比之一（5–6歲 1:7），確保個別化陪伴</div>
+          <div class="feat">遊戲為本，無學業壓力，以興趣驅動前識字能力發展</div>
+          <div class="feat">課綱整合多元識讀與數位素養，適應未來學習環境</div>
+          <div class="feat">成人識字率與PISA成績長期位居全球頂尖</div>
+        </div>
+      </div>
+
+      <div class="detail-box">
+        <div class="detail-header">
+          <div class="detail-flag">🇯🇵</div>
+          <div>
+            <div class="detail-country">日本 第五次兒童讀書活動推進計畫</div>
+            <div class="detail-program">文部科學省，2023–2027年 | 依據2001年《兒童讀書活動推進法》</div>
+          </div>
+        </div>
+        <div class="detail-desc">日本2001年通過《兒童讀書活動推進法》，每五年制定一次基本計畫——這是全球少數以國家法律推動幼兒閱讀的案例。第五次計畫特別擴大幼兒教育領域，推動「乳幼兒期無縫支援」，包含在嬰幼兒健康檢查時配布繪本，擴大文部科學大臣表彰範圍，以及推動ICT輔助閱讀（線上說故事、讀書記錄App）。2024年更指定為「兒童書籍年」，全國動員推廣兒童閱讀文化。</div>
+        <div class="features">
+          <div class="feat">《兒童讀書活動推進法》：全球少數以法律保障幼兒閱讀推廣的國家</div>
+          <div class="feat">五年滾動更新計畫，依社會變遷調整策略</div>
+          <div class="feat">健檢贈繪本：與英美醫療導入模式異曲同工</div>
+          <div class="feat">ICT整合：線上讀故事、讀書記錄App，拓展參與管道</div>
+        </div>
+      </div>
+
+      <div class="detail-box">
+        <div class="detail-header">
+          <div class="detail-flag">🇸🇬</div>
+          <div>
+            <div class="detail-country">新加坡 Early READ</div>
+            <div class="detail-program">國家圖書館局（NLB）主導 | 0–6歲前識字六大技能框架</div>
+          </div>
+        </div>
+        <div class="detail-desc">由國家圖書館局（NLB）主導，為0–6歲幼兒設計六大早期識字技能培育框架：說話（Talking）、文字知識（Print Knowledge）、音韻覺識（Phonological Awareness）、語義知識（Vocabulary）、圖書知識（Narrative Skills）、打印動機（Print Motivation）。因應多元語言國情，提供英語與母語（華語、馬來語、泰米爾語）並重的共讀資源，推動和諧雙語發展，研究顯示雙語共讀同時促進幼兒社會情緒健康。</div>
+        <div class="features">
+          <div class="feat">六大前識字技能框架，提供科學化系統依據</div>
+          <div class="feat">雙語共讀資源，英語與四種母語並重</div>
+          <div class="feat">圖書館、幼兒園、家庭三位一體整合推動</div>
+          <div class="feat">配合NEL幼兒教育課程框架，確保幼兒園銜接</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== TAIWAN ===== -->
+  <section id="taiwan" style="display:none;">
+    <div class="taiwan-box">
+      <div class="taiwan-label">台灣政策深度分析</div>
+      <div class="detail-header" style="border-bottom:1px solid rgba(0,0,0,.08);padding-bottom:.85rem;">
+        <div class="detail-flag">🇹🇼</div>
+        <div>
+          <div class="detail-country">台灣嬰幼兒閱讀推廣計畫</div>
+          <div class="detail-program">教育部主導，委託國立臺灣圖書館執行，自民國98年（2009年）起推動</div>
+        </div>
+      </div>
+      <div class="detail-desc" style="margin-top:.85rem;">教育部委託國立臺灣圖書館每年評選「適合嬰幼兒閱讀之優良圖書」，採購後配送至全國公共圖書館作為館藏，並對0–5歲嬰幼兒家庭發送閱讀禮袋（內含優良讀物及閱讀手冊），協助家長按圖索驥選書。各縣市已發展具地方特色的推廣模式，每年辦理說故事活動、父母講座，引導家庭善用圖書館豐富的嬰幼兒閱讀資源。</div>
+
+      <div class="section-label">政策發展時間軸</div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2009</div><div class="tl-text">教育部正式啟動嬰幼兒閱讀推廣計畫，委託國立臺灣圖書館執行評選與配送</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2013+</div><div class="tl-text">各縣市發展在地特色推廣模式，公共圖書館全面參與閱讀禮袋發送與活動推廣</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2021</div><div class="tl-text">「0–6歲國家一起養」政策上路，大幅擴增托育補助與教保資源</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2023</div><div class="tl-text">「0–6歲國家一起養2.0」推進，平價教保名額累計逾63.8萬名，師生比逐步調降</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2026</div><div class="tl-text">每胎生育補助合計10萬元；幼兒教育年度預算達1,082億元；持續擴大公共化托育量能</div></div>
+      </div>
+
+      <div class="section-label" style="margin-top:1.25rem;">政策核心亮點</div>
+      <div class="features">
+        <div class="feat">每年評選優良嬰幼兒讀物，解決家長選書困難，確保閱讀品質</div>
+        <div class="feat">免費閱讀禮袋含書籍與親子閱讀指引手冊，降低閱讀門檻</div>
+        <div class="feat">全國公共圖書館館藏充實，各縣市辦理說故事活動與父母講座</div>
+        <div class="feat">結合「0–6歲國家一起養」政策框架，整合托育、教育與閱讀資源</div>
+      </div>
+    </div>
+
+    <div class="insight-grid">
+      <div class="insight-box green">
+        <div class="insight-title">台灣的強項</div>
+        <div class="insight-text">每年評選優良讀物制度完善；地方圖書館參與度高；閱讀禮袋制度降低家庭閱讀門檻；「0–6歲國家一起養」提供強大資源支撐框架。</div>
+      </div>
+      <div class="insight-box gray">
+        <div class="insight-title">可借鏡之處</div>
+        <div class="insight-text">英美將閱讀推廣系統性嵌入嬰幼兒健康服務（健兒門診）的做法，台灣尚未全面落實。芬蘭極低師生比的幼兒教保模式值得持續參考。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INSIGHTS ===== -->
+  <section id="insights" style="display:none;">
+    <div class="section-label">各國政策推動模型分類</div>
+    <div class="theme-grid">
+      <div class="theme-card">
+        <div class="theme-card-title">🏥 醫療導入型</div>
+        <ul class="theme-list">
+          <li><span class="dot"></span>英國（健康訪視員發放書包）</li>
+          <li><span class="dot"></span>美國（小兒科診間贈書）</li>
+          <li><span class="dot"></span>日本（嬰幼兒健檢發繪本）</li>
+          <li><span class="dot"></span>台灣（部分縣市試行中）</li>
+        </ul>
+      </div>
+      <div class="theme-card">
+        <div class="theme-card-title">📚 圖書館主導型</div>
+        <ul class="theme-list">
+          <li><span class="dot"></span>新加坡（NLB Early READ）</li>
+          <li><span class="dot"></span>台灣（國立臺灣圖書館）</li>
+          <li><span class="dot"></span>韓國（北스타트 코리아）</li>
+          <li><span class="dot"></span>澳洲（州立圖書館推動）</li>
+        </ul>
+      </div>
+      <div class="theme-card">
+        <div class="theme-card-title">🏫 課程整合型</div>
+        <ul class="theme-list">
+          <li><span class="dot"></span>芬蘭（ECEC 國家課綱）</li>
+          <li><span class="dot"></span>新加坡（NEL Framework）</li>
+          <li><span class="dot"></span>日本（幼稚園教育要領）</li>
+          <li><span class="dot"></span>台灣（幼兒園課綱）</li>
+        </ul>
+      </div>
+      <div class="theme-card">
+        <div class="theme-card-title">🏠 家庭賦能型</div>
+        <ul class="theme-list">
+          <li><span class="dot"></span>澳洲（1000 Books Before School）</li>
+          <li><span class="dot"></span>英國（BookTrust 家長指引）</li>
+          <li><span class="dot"></span>台灣（親子共讀指導手冊）</li>
+          <li><span class="dot"></span>韓國（社區書包計畫）</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-label">關鍵研究發現</div>
+    <div class="insight-grid">
+      <div class="insight-box green">
+        <div class="insight-title">早期介入的黃金視窗</div>
+        <div class="insight-text">0歲起即開始共讀，兒童5–7歲仍每日被讀書的機率達66%；而12個月後才開始的僅49%（BookTrust, 2024）。嬰兒首年大腦體積增加一倍，共讀正向促進親子依附與語言發展。</div>
+      </div>
+      <div class="insight-box gray">
+        <div class="insight-title">醫療場域的特殊力量</div>
+        <div class="insight-text">美國研究顯示，小兒科醫師的示範與建議能顯著改變家長共讀頻率與信心。英國數據指出，80%收到書包的家長表示閱讀信心提升，76%表示讀書頻率增加。</div>
+      </div>
+      <div class="insight-box green">
+        <div class="insight-title">雙語環境的機遇</div>
+        <div class="insight-text">新加坡研究顯示，英語與母語並重的共讀模式有助幼兒雙語均衡發展，同時促進社會情緒健康。台灣具相似的多語言教育環境，值得參考此架構。</div>
+      </div>
+      <div class="insight-box gray">
+        <div class="insight-title">弱勢家庭的關鍵差距</div>
+        <div class="insight-text">英美研究一致指出，閱讀推廣對低收入或弱勢家庭的影響最為顯著。打破代際低識字惡循環，需要主動外展而非僅依賴家庭自發行動。</div>
+      </div>
+    </div>
+
+    <div class="section-label">各國推動強度評估（文獻整合）</div>
+    <div class="bar-rows">
+      <div class="bar-row"><span class="bar-label">🇬🇧 英國</span><div class="bar-track"><div class="bar-fill" style="width:92%"></div></div><span class="bar-val">極強</span></div>
+      <div class="bar-row"><span class="bar-label">🇫🇮 芬蘭</span><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div><span class="bar-val">強</span></div>
+      <div class="bar-row"><span class="bar-label">🇺🇸 美國</span><div class="bar-track"><div class="bar-fill" style="width:85%"></div></div><span class="bar-val">強</span></div>
+      <div class="bar-row"><span class="bar-label">🇯🇵 日本</span><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><span class="bar-val">強</span></div>
+      <div class="bar-row"><span class="bar-label">🇸🇬 新加坡</span><div class="bar-track"><div class="bar-fill" style="width:78%"></div></div><span class="bar-val">強</span></div>
+      <div class="bar-row"><span class="bar-label">🇰🇷 韓國</span><div class="bar-track"><div class="bar-fill" style="width:72%"></div></div><span class="bar-val">中強</span></div>
+      <div class="bar-row"><span class="bar-label">🇦🇺 澳洲</span><div class="bar-track"><div class="bar-fill" style="width:68%"></div></div><span class="bar-val">中強</span></div>
+      <div class="bar-row"><span class="bar-label">🇹🇼 台灣</span><div class="bar-track"><div class="bar-fill" style="width:65%"></div></div><span class="bar-val">中</span></div>
+    </div>
+
+    <div class="insight-box gray" style="margin-top:1.25rem;">
+      <div class="insight-title">核心共識：各國政策收斂的方向</div>
+      <div class="insight-text">儘管各國路徑不同，全球幼兒閱讀政策正逐漸向以下方向收斂：① 從出生即介入（而非等待學齡）；② 家長是核心推動者，政府負責賦能；③ 醫療、圖書館、幼兒園三個場域都是重要觸點；④ 弱勢家庭需要主動外展而非等待自發參與；⑤ 閱讀推廣同時是健康、社會與教育的複合型投資。</div>
+    </div>
+  </section>
+
+  <footer>
+    <p>本報告資料來源：BookTrust（英國）、美國兒科學會 AAP、芬蘭國家幼兒教保課綱、日本文部科學省第五次讀書推進計畫、新加坡國家圖書館局 NLB、韓國北스타트 코리아、澳洲 Raising Literacy Australia，以及台灣教育部嬰幼兒閱讀推廣計畫相關文獻。</p>
+    <p style="margin-top:.5rem;">整理製作：Claude AI 專題報導系統 · 資料截至 2025–2026 年</p>
+  </footer>
+
+</div>
+
+<script>
+const countries = [
+  { flag:'🇬🇧', country:'英國', program:'Bookstart — BookTrust / 英格蘭藝術委員會資助',
+    meta:['創立：1992年','對象：0–12個月','模式：醫療結合'],
+    desc:'世界首創全國性嬰幼兒贈書計畫。每名嬰兒在9個月健檢時由健康訪視員發放書包，4歲時再獲「寶藏包」。2024年研究確認首年起共讀的孩子，5–7歲仍每日被讀書的比例達66%，遠高於晚起步的49%。設有特殊需求版本與雙語書包，80%收到書包的家長表示閱讀信心提升。',
+    feats:['涵蓋英格蘭、威爾斯、北愛爾蘭，接觸所有家庭','嵌入常規兒童健康服務，使用健康訪視員管道','Bookstart Bear Club 集章獎勵，鼓勵持續共讀','弱勢家庭影響最顯著，有效打破代際識字差距'] },
+  { flag:'🇺🇸', country:'美國', program:'Reach Out and Read — 1989年創立，AAP背書',
+    meta:['創立：1989年','對象：0–5歲','服務：470萬兒童'],
+    desc:'由小兒科醫師在常規健檢時發放繪本並示範共讀技巧，服務全美470萬名兒童、6,500+診所。AAP 2024年更新十年來首份早期識字政策聲明，強調「沒有任何應用程式能取代你的膝蓋」，將閱讀推廣列為初級預防保健核心。',
+    feats:['醫師主動推廣，家長接受度與信任度高','AAP 2024政策聲明再度強化推薦力道','大量實證研究確認語言發展效益','兼具健康與教育的雙重社會投資'] },
+  { flag:'🇫🇮', country:'芬蘭', program:'國家幼兒教保課綱（ECEC National Core Curriculum）',
+    meta:['適用：0–6歲','師生比：1:7（5–6歲）','模式：遊戲為本'],
+    desc:'不強調正式讀寫教學（7歲後才開始），透過極低師生比的高品質教保環境，在遊戲、故事、韻律中建立前閱讀素養。課綱明確將多元識讀列為關鍵領域，所有兒童從9個月起有法定受教保服務權利。',
+    feats:['全球最低師生比之一，確保個別化陪伴','遊戲為本，杜絕早期學業壓力','整合多元識讀與數位素養框架','成人識字率與PISA成績長期位居全球頂尖'] },
+  { flag:'🇯🇵', country:'日本', program:'第五次兒童讀書活動推進計畫（2023–2027）',
+    meta:['法律依據：2001年立法','周期：每五年一次','對象：全年齡含乳幼兒'],
+    desc:'全球少數以國家法律推動幼兒閱讀的案例。第五次計畫擴大幼兒教育領域，推動乳幼兒健檢贈繪本、ICT輔助閱讀。2024年指定為「兒童書籍年」，全國動員推廣兒童閱讀文化。',
+    feats:['《兒童讀書活動推進法》：國家法律保障','五年滾動更新，依社會變遷調整策略','健檢贈繪本：類英美醫療導入模式','ICT整合：線上說故事、讀書記錄App'] },
+  { flag:'🇸🇬', country:'新加坡', program:'Early READ — 國家圖書館局（NLB）',
+    meta:['對象：0–6歲','模式：圖書館主導','語言：雙語並重'],
+    desc:'六大早期識字技能框架：說話、文字知識、音韻覺識、語義知識、圖書知識、打印動機。因應多元語言國情，提供英語與母語（華語、馬來語、泰米爾語）並重的共讀資源，研究顯示雙語共讀促進幼兒社會情緒健康。',
+    feats:['六大前識字技能系統化框架','雙語共讀，英語與母語並重','圖書館、幼兒園、家庭三位一體','配合NEL幼兒教育課程框架銜接'] },
+  { flag:'🇰🇷', country:'韓國', program:'북스타트 코리아（Bookstart Korea）',
+    meta:['模式：社區書包','執行：地方圖書館','延伸：首爾엄마 북돋움'],
+    desc:'參照英國Bookstart模式，由地方政府圖書館向嬰幼兒家庭發放分齡書包（含2本繪本、閱讀手冊、紀念品）。首爾2026年持續推動「엄마 북돋움（媽媽書香）」計畫，服務預備父母及新生兒家庭。',
+    feats:['分齡書包配合嬰幼兒發展階段','公共圖書館設有專屬幼兒閱讀空間「그림책나라」','部分自治區提供宅配書包服務','2024兒童書籍年全國動員'] },
+  { flag:'🇦🇺', country:'澳洲', program:'Raising Literacy Australia / 1000 Books Before School',
+    meta:['模式：家庭賦能','書包：每年44,000份','目標：入學前讀1000本'],
+    desc:'「入學前讀1000本書」挑戰活動由全國各地圖書館推動，鼓勵0–5歲親子每日共讀。南澳政府資助 Raising Literacy Australia 每年發送21,000份嬰兒書包及23,000份幼兒園書包，研究確認每日共讀的幼兒NAPLAN成績顯著提升。',
+    feats:['目標明確的親子挑戰，易於參與','南澳政府資助每年44,000份書包','研究確認每日共讀顯著提升學業成效','家庭賦能核心，圖書館作為社群樞紐'] },
+  { flag:'🇹🇼', country:'台灣', program:'嬰幼兒閱讀推廣計畫（教育部 / 國立臺灣圖書館）',
+    meta:['起始：2009年','對象：0–5歲','模式：教育部主導'],
+    desc:'教育部委託國立臺灣圖書館每年評選「適合嬰幼兒閱讀之優良圖書」，採購後配送至全國公共圖書館，並對0–5歲嬰幼兒家庭發送閱讀禮袋（含優良讀物及閱讀手冊）。各縣市已發展具地方特色的推廣模式，每年辦理說故事活動與父母講座，引導善用圖書館資源。',
+    feats:['每年評選優良讀物，解決家長選書困難','免費閱讀禮袋含書籍與親子閱讀指引','各縣市在地特色推廣活動','結合「0–6歲國家一起養」整合教保資源'] }
+];
+
+function selectCountry(idx) {
+  const d = countries[idx];
+  document.getElementById('d-flag').textContent = d.flag;
+  document.getElementById('d-country').textContent = d.country;
+  document.getElementById('d-program').textContent = d.program;
+  document.getElementById('d-meta').innerHTML = d.meta.map(m => `<span class="meta-item">${m}</span>`).join('');
+  document.getElementById('d-desc').textContent = d.desc;
+  document.getElementById('d-feats').innerHTML = d.feats.map(f => `<div class="feat">${f}</div>`).join('');
+  document.querySelectorAll('.card').forEach((c, i) => c.classList.toggle('active', i === idx));
+}
+
+function showSection(sec) {
+  ['overview','detail','taiwan','insights'].forEach(s => {
+    document.getElementById(s).style.display = s === sec ? '' : 'none';
+  });
+  document.querySelectorAll('nav button').forEach((b, i) => {
+    b.classList.toggle('active', ['overview','detail','taiwan','insights'][i] === sec);
+  });
+}
+
+selectCountry(7);
+</script>
+</body>
+</html>
